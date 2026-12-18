@@ -1,5 +1,6 @@
 .header {
   display: flex;
+  align-items: center;
   max-width: var(--cMaxWidth);
   width: var(--cWidth);
   justify-content: space-between;
@@ -11,6 +12,11 @@
   transform: translateX(-50%);
   top: 0;
   z-index: 9999;
+}
+.navbar-left {
+  display: flex;
+  align-items: center;
+  gap: 12px;
 }
 .header ul {
   font-size: 12px;
@@ -44,6 +50,7 @@
   font-weight: 700;
   font-size: 14px;
   letter-spacing: 0.2px;
+  white-space: nowrap;
 }
 @media only screen and (min-width: 500px) {
   .header {

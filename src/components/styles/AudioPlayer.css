@@ -1,0 +1,89 @@
+.audio-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 11px;
+  border-radius: 999px;
+  border: 1px solid rgba(194, 164, 255, 0.28);
+  background: rgba(11, 8, 12, 0.72);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  color: #eae5ec;
+  font-family: "Geist", sans-serif;
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.8px;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: border-color 0.25s ease, background-color 0.25s ease,
+    color 0.25s ease, box-shadow 0.25s ease;
+}
+
+.audio-toggle:hover {
+  border-color: var(--accentColor);
+  color: var(--accentColor);
+  box-shadow: 0 0 14px rgba(194, 164, 255, 0.2);
+}
+
+.audio-toggle.is-playing {
+  border-color: rgba(194, 164, 255, 0.55);
+  box-shadow: 0 0 12px rgba(194, 164, 255, 0.16);
+}
+
+.audio-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 14px;
+  color: var(--accentColor);
+}
+
+.audio-toggle:not(.is-playing) .audio-icon {
+  color: #9b95a6;
+}
+
+.audio-bars {
+  display: inline-flex;
+  align-items: flex-end;
+  gap: 2px;
+  height: 11px;
+}
+
+.audio-bars span {
+  width: 2px;
+  height: 4px;
+  border-radius: 2px;
+  background-color: var(--accentColor);
+  transition: height 0.2s ease, opacity 0.2s ease;
+  opacity: 0.45;
+}
+
+.audio-toggle.is-playing .audio-bars span {
+  opacity: 1;
+  animation: audioEqualizer 0.9s ease-in-out infinite;
+}
+
+.audio-toggle.is-playing .audio-bars span:nth-child(2) {
+  animation-delay: 0.2s;
+}
+
+.audio-toggle.is-playing .audio-bars span:nth-child(3) {
+  animation-delay: 0.4s;
+}
+
+@keyframes audioEqualizer {
+  0%,
+  100% {
+    height: 3px;
+  }
+  50% {
+    height: 11px;
+  }
+}
+
+@media only screen and (max-width: 500px) {
+  .audio-toggle {
+    padding: 5px 9px;
+    gap: 6px;
+  }
+}

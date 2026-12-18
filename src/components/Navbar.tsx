@@ -1,6 +1,7 @@
 import { useLayoutEffect } from "react";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import HoverLinks from "./HoverLinks";
+import AudioPlayer from "./AudioPlayer";
 import { gsap } from "gsap";
 import { ScrollSmoother } from "gsap/ScrollSmoother";
 import "./styles/Navbar.css";
@@ -59,9 +60,12 @@ const Navbar = () => {
   return (
     <>
       <div className="header">
-        <a href="/#" className="navbar-title" data-cursor="disable">
-          AMIT SINGH
-        </a>
+        <div className="navbar-left">
+          <a href="/#" className="navbar-title" data-cursor="disable">
+            AMIT SINGH
+          </a>
+          <AudioPlayer />
+        </div>
         <a
           href="mailto:singh.asr450@gmail.com"
           className="navbar-connect"
