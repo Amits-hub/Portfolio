@@ -6,9 +6,10 @@ const About = () => {
       <div className="about-me">
         <h3 className="title">About Me</h3>
         <p className="para">
-          Lorem ipsum dolor sit amet consectetur adipisicing elit. Hic quis
-          dolores numquam iusto Ratione earum ducimus autem id iure pariatur
-          dolorum quae maiores.
+          4th-year CSE Data Science student at DSU (2027) experienced in
+          building containerized backends, distributed data pipelines, and
+          post-quantum security models using Java, Python, and cloud
+          infrastructure.
         </p>
       </div>
     </div>

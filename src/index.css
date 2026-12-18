@@ -96,8 +96,11 @@ body {
   position: relative;
   height: var(--vh);
   margin: auto;
-  margin-top: 50px;
-  margin-bottom: -100px;
+  margin-top: 80px;
+  margin-bottom: 0;
+  overflow: hidden;
+  background-color: var(--backgroundColor);
+  z-index: 1;
 }
 
 .techstack h2 {
@@ -109,6 +112,8 @@ body {
   left: 0;
   font-weight: 400;
   text-transform: uppercase;
+  pointer-events: none;
+  z-index: 2;
 }
 
 @media screen and (min-width: 768px) {

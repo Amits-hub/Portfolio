@@ -11,6 +11,10 @@
   height: 100vh;
   box-sizing: border-box;
   will-change: transform;
+  position: relative;
+  z-index: 2;
+  background-color: var(--backgroundColor);
+  overflow: hidden;
 }
 .work-container {
   margin: auto;
@@ -85,6 +89,12 @@
 .work-info > p {
   width: 90%;
 }
+.work-info p.work-desc {
+  margin-top: 12px;
+  font-size: 13px;
+  line-height: 1.45;
+  color: #ccc8d4;
+}
 .work-image {
   display: flex;
   width: 100%;
@@ -154,7 +164,7 @@
     font-size: 15px;
   }
   .work-box {
-    width: 450px;
+    width: 480px;
     padding: 50px;
   }
   .work-flex {
@@ -165,14 +175,14 @@
     font-size: 50px;
   }
 }
-@media only screen and (max-width: 1400px) {
+@media only screen and (max-width: 1100px) {
   .work-box {
-    width: 350px;
-    padding: 30px;
+    width: 380px;
+    padding: 35px;
   }
   .work-flex {
-    margin-left: -30px;
-    padding-right: 45px;
+    margin-left: -35px;
+    padding-right: 50px;
   }
 }
 
