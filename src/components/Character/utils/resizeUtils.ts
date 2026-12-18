@@ -9,11 +9,14 @@ export default function handleResize(
   character: THREE.Object3D
 ) {
   if (!canvasDiv.current) return;
-  let canvas3d = canvasDiv.current.getBoundingClientRect();
-  const width = canvas3d.width;
-  const height = canvas3d.height;
+  const canvas3d = canvasDiv.current.getBoundingClientRect();
+  const width = Math.max(canvas3d.width, 1);
+  const height = Math.max(canvas3d.height, 1);
+  const aspect = width / height;
   renderer.setSize(width, height);
-  camera.aspect = width / height;
+  renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+  camera.aspect = aspect;
+  camera.zoom = aspect < 1 ? Math.max(0.55, aspect * 1.15) : 1.1;
   camera.updateProjectionMatrix();
   const workTrigger = ScrollTrigger.getById("work");
   ScrollTrigger.getAll().forEach((trigger) => {
@@ -21,6 +24,7 @@ export default function handleResize(
       trigger.kill();
     }
   });
-  setCharTimeline(character, camera);
+  const cleanup = setCharTimeline(character, camera);
   setAllTimeline();
+  return cleanup;
 }

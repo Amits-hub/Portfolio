@@ -4,6 +4,7 @@
   margin: auto;
   position: relative;
   height: var(--vh);
+  overflow: hidden;
 }
 .landing-container {
   width: var(--cWidth);
@@ -129,7 +130,7 @@
 .character-model::before {
   content: "";
   width: 100vw;
-  height: 700px;
+  height: 100px;
   background-color: var(--backgroundColor);
   top: 100%;
   left: 50%;
@@ -186,14 +187,17 @@
 
 .landing-info {
   position: absolute;
-  right: 50%;
-  transform: translateX(50%);
-  bottom: 40px;
+  left: 50%;
+  transform: translateX(-50%);
+  bottom: 28px;
   top: inherit;
   z-index: 9;
+  text-align: center;
+  width: max-content;
+  max-width: calc(100% - 24px);
 }
 .landing-info h3 {
-  font-size: 22px;
+  font-size: 16px;
   letter-spacing: 2px;
   font-weight: 300;
   color: var(--accentColor);
@@ -201,14 +205,15 @@
 }
 .landing-info h2 {
   margin: 0;
-  margin-top: -6px;
-  margin-left: 20px;
+  margin-top: -2px;
+  margin-left: 0;
   font-family: "Geist", sans-serif;
   font-weight: 600;
-  font-size: 32px;
-  line-height: 40px;
+  font-size: 26px;
+  line-height: 32px;
   position: relative;
   display: flex;
+  justify-content: center;
   flex-wrap: nowrap;
   text-transform: uppercase;
   letter-spacing: 2px;
@@ -216,20 +221,23 @@
 .landing-h2-info-1 {
   position: absolute;
   top: 0;
+  left: 50%;
+  transform: translateX(-50%);
 }
 h2.landing-info-h2 {
   color: #c481ff;
-  font-size: 42px;
+  font-size: 32px;
   width: max-content;
-  margin: 0;
+  margin: 0 auto;
   font-family: "Geist", sans-serif;
   font-weight: 600;
   position: relative;
-  margin-left: -5px;
 }
 .landing-h2-2 {
   position: absolute;
   top: 0;
+  left: 50%;
+  transform: translateX(-50%);
 }
 .landing-info-h2::after {
   content: "";
@@ -319,6 +327,22 @@ h2.landing-info-h2 {
     transform: translate(0%, -50%);
     right: auto;
     left: 66%;
+    width: auto;
+    max-width: none;
+  }
+  .landing-info h2 {
+    margin-top: -6px;
+    margin-left: 20px;
+    justify-content: flex-start;
+  }
+  .landing-h2-info-1,
+  .landing-h2-2 {
+    left: 0;
+    transform: none;
+  }
+  h2.landing-info-h2 {
+    margin: 0;
+    margin-left: -5px;
   }
 }
 @media screen and (min-width: 1200px) {

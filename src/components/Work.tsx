@@ -62,27 +62,35 @@ const Work = () => {
       );
     }
 
-    const timeline = gsap.timeline({
-      scrollTrigger: {
-        trigger: ".work-section",
-        start: "top top",
-        end: () => `+=${Math.max(1, getTranslateX())}`,
-        scrub: true,
-        pin: true,
-        pinType: "transform",
-        invalidateOnRefresh: true,
-        id: "work",
-      },
-    });
+    const mm = gsap.matchMedia();
 
-    timeline.to(".work-flex", {
-      x: () => -getTranslateX(),
-      ease: "none",
+    mm.add("(min-width: 1025px)", () => {
+      const timeline = gsap.timeline({
+        scrollTrigger: {
+          trigger: ".work-section",
+          start: "top top",
+          end: () => `+=${Math.max(1, getTranslateX())}`,
+          scrub: true,
+          pin: true,
+          pinType: "transform",
+          invalidateOnRefresh: true,
+          id: "work",
+        },
+      });
+
+      timeline.to(".work-flex", {
+        x: () => -getTranslateX(),
+        ease: "none",
+      });
+
+      return () => {
+        timeline.kill();
+        ScrollTrigger.getById("work")?.kill();
+      };
     });
 
     return () => {
-      timeline.kill();
-      ScrollTrigger.getById("work")?.kill();
+      mm.revert();
     };
   }, []);
   return (

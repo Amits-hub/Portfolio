@@ -48,19 +48,17 @@
   z-index: 99;
   display: flex;
   gap: 5px;
-  bottom: 40px;
-  right: 0;
+  bottom: 24px;
+  right: 12px;
   width: auto;
   text-wrap: nowrap;
-  letter-spacing: 4px;
-  font-size: 15px;
-  line-height: 15px;
+  letter-spacing: 3px;
+  font-size: 13px;
+  line-height: 14px;
   font-weight: 600;
-  color: #5e5e5e;
+  color: #8f8b99;
   cursor: pointer;
   transition: 0.5s;
-  transform-origin: left bottom;
-  transform: translateX(100%) rotateZ(-90deg);
 }
 .resume-button:hover {
   color: #fff;

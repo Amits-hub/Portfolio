@@ -146,11 +146,12 @@ export function setCharTimeline(
 }
 
 export function setAllTimeline() {
+  const isDesktop = window.innerWidth > 1024;
   const careerTimeline = gsap.timeline({
     scrollTrigger: {
       trigger: ".career-section",
-      start: "top 30%",
-      end: "100% center",
+      start: isDesktop ? "top 30%" : "top 85%",
+      end: isDesktop ? "100% center" : "60% center",
       scrub: true,
       invalidateOnRefresh: true,
     },
@@ -171,7 +172,7 @@ export function setAllTimeline() {
     )
     .fromTo(
       ".career-info-box",
-      { opacity: 0 },
+      { opacity: isDesktop ? 0 : 1 },
       { opacity: 1, stagger: 0.1, duration: 0.5 },
       0
     )
@@ -186,7 +187,7 @@ export function setAllTimeline() {
       0
     );
 
-  if (window.innerWidth > 1024) {
+  if (isDesktop) {
     careerTimeline.fromTo(
       ".career-section",
       { y: 0 },
@@ -194,11 +195,6 @@ export function setAllTimeline() {
       0
     );
   } else {
-    careerTimeline.fromTo(
-      ".career-section",
-      { y: 0 },
-      { y: 0, duration: 0.5, delay: 0.2 },
-      0
-    );
+    gsap.set(".career-section", { y: 0 });
   }
 }

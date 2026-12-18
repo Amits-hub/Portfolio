@@ -8,19 +8,26 @@ const WhatIDo = () => {
     containerRef.current[index] = el;
   };
   useEffect(() => {
-    if (ScrollTrigger.isTouch) {
-      containerRef.current.forEach((container) => {
+    const containers = containerRef.current;
+    const handlers: Array<{ el: HTMLDivElement; fn: () => void }> = [];
+    if (ScrollTrigger.isTouch || window.innerWidth <= 1024) {
+      containers.forEach((container, index) => {
         if (container) {
           container.classList.remove("what-noTouch");
-          container.addEventListener("click", () => handleClick(container));
+          if (index === 0) {
+            container.classList.add("what-content-active");
+          } else {
+            container.classList.add("what-sibling");
+          }
+          const onClick = () => handleClick(container);
+          container.addEventListener("click", onClick);
+          handlers.push({ el: container, fn: onClick });
         }
       });
     }
     return () => {
-      containerRef.current.forEach((container) => {
-        if (container) {
-          container.removeEventListener("click", () => handleClick(container));
-        }
+      handlers.forEach(({ el, fn }) => {
+        el.removeEventListener("click", fn);
       });
     };
   }, []);

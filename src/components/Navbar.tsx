@@ -6,27 +6,31 @@ import { ScrollSmoother } from "gsap/ScrollSmoother";
 import "./styles/Navbar.css";
 
 gsap.registerPlugin(ScrollSmoother, ScrollTrigger);
-export let smoother: ScrollSmoother;
+export let smoother: ScrollSmoother | undefined;
 
 const Navbar = () => {
   useLayoutEffect(() => {
-    smoother = ScrollSmoother.create({
-      wrapper: "#smooth-wrapper",
-      content: "#smooth-content",
-      smooth: 1.7,
-      speed: 1.7,
-      effects: true,
-      autoResize: true,
-      ignoreMobileResize: true,
-    });
+    if (window.innerWidth > 1024) {
+      smoother = ScrollSmoother.create({
+        wrapper: "#smooth-wrapper",
+        content: "#smooth-content",
+        smooth: 1.7,
+        speed: 1.7,
+        effects: true,
+        autoResize: true,
+        ignoreMobileResize: true,
+      });
 
-    smoother.scrollTop(0);
-    smoother.paused(true);
-    ScrollTrigger.refresh(true);
+      smoother.scrollTop(0);
+      smoother.paused(true);
+      ScrollTrigger.refresh(true);
+    } else {
+      smoother = undefined;
+    }
 
     const links = document.querySelectorAll(".header ul a");
     const onLinkClick = (e: Event) => {
-      if (window.innerWidth > 1024) {
+      if (window.innerWidth > 1024 && smoother) {
         e.preventDefault();
         const elem = e.currentTarget as HTMLAnchorElement;
         const section = elem.getAttribute("data-href");
@@ -39,7 +43,9 @@ const Navbar = () => {
       elem.addEventListener("click", onLinkClick);
     });
     const onResize = () => {
-      ScrollSmoother.refresh(true);
+      if (window.innerWidth > 1024) {
+        ScrollSmoother.refresh(true);
+      }
     };
     window.addEventListener("resize", onResize);
     return () => {
