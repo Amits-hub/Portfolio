@@ -12,12 +12,23 @@ const AudioPlayer = () => {
     if (!audio) return;
 
     audio.volume = 0.35;
+    audio.muted = false;
+
+    const removeInteractionListeners = () => {
+      document.removeEventListener("pointerdown", onFirstInteraction, true);
+      document.removeEventListener("mousedown", onFirstInteraction, true);
+      document.removeEventListener("touchstart", onFirstInteraction, true);
+      document.removeEventListener("touchend", onFirstInteraction, true);
+      document.removeEventListener("click", onFirstInteraction, true);
+      document.removeEventListener("keydown", onFirstInteraction, true);
+    };
 
     const tryPlay = async () => {
       if (userPausedRef.current) return false;
       try {
         await audio.play();
         setIsPlaying(true);
+        removeInteractionListeners();
         return true;
       } catch {
         setIsPlaying(false);
@@ -25,48 +36,66 @@ const AudioPlayer = () => {
       }
     };
 
-    const onFirstInteraction = async (e: Event) => {
+    function onFirstInteraction(e: Event) {
       const target = e.target as HTMLElement | null;
-      if (target?.closest(".audio-toggle")) {
+      if (target?.closest(".audio-toggle") || userPausedRef.current) {
         removeInteractionListeners();
         return;
       }
-      if (userPausedRef.current) {
-        removeInteractionListeners();
-        return;
-      }
-      const started = await tryPlay();
-      if (started) {
-        removeInteractionListeners();
-      }
+      void tryPlay();
+    }
+
+    const addInteractionListeners = () => {
+      document.addEventListener("pointerdown", onFirstInteraction, {
+        capture: true,
+        passive: true,
+      });
+      document.addEventListener("mousedown", onFirstInteraction, {
+        capture: true,
+        passive: true,
+      });
+      document.addEventListener("touchstart", onFirstInteraction, {
+        capture: true,
+        passive: true,
+      });
+      document.addEventListener("touchend", onFirstInteraction, {
+        capture: true,
+        passive: true,
+      });
+      document.addEventListener("click", onFirstInteraction, {
+        capture: true,
+        passive: true,
+      });
+      document.addEventListener("keydown", onFirstInteraction, {
+        capture: true,
+      });
     };
 
-    const removeInteractionListeners = () => {
-      window.removeEventListener("pointerdown", onFirstInteraction);
-      window.removeEventListener("keydown", onFirstInteraction);
-      window.removeEventListener("touchend", onFirstInteraction);
+    const onCanPlay = () => {
+      if (audio.paused && !userPausedRef.current) {
+        void tryPlay();
+      }
     };
 
     tryPlay().then((started) => {
       if (!started && !userPausedRef.current) {
-        window.addEventListener("pointerdown", onFirstInteraction, {
-          passive: true,
-        });
-        window.addEventListener("keydown", onFirstInteraction);
-        window.addEventListener("touchend", onFirstInteraction, {
-          passive: true,
-        });
+        addInteractionListeners();
       }
     });
 
-    const onPlay = () => setIsPlaying(true);
+    const onPlay = () => {
+      setIsPlaying(true);
+      removeInteractionListeners();
+    };
     const onPause = () => setIsPlaying(false);
 
+    audio.addEventListener("canplay", onCanPlay, { once: true });
     audio.addEventListener("play", onPlay);
     audio.addEventListener("pause", onPause);
 
     return () => {
       removeInteractionListeners();
+      audio.removeEventListener("canplay", onCanPlay);
       audio.removeEventListener("play", onPlay);
       audio.removeEventListener("pause", onPause);
     };
