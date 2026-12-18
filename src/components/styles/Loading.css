@@ -105,8 +105,9 @@
 }
 .loading-content2 {
   position: relative;
-  letter-spacing: 2px;
-  text-transform: uppercase;
+  font-family: var(--fontScript);
+  letter-spacing: 1px;
+  text-transform: none;
   width: var(--Lsize);
   overflow: hidden;
   display: flex;
@@ -284,8 +285,9 @@
   width: 100%;
   transform: translateY(-50%);
   color: var(--backgroundColor);
+  font-family: var(--fontDisplay);
   font-size: 60px;
-  font-weight: 600;
+  font-weight: 700;
   text-transform: uppercase;
 }
 .loading-marquee span {

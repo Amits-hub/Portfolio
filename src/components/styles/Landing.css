@@ -165,20 +165,21 @@
   left: 0;
 }
 .landing-intro h2 {
-  margin: 0;
+  margin: 0 0 6px;
   color: var(--accentColor);
-  font-size: 22px;
-  font-weight: 300;
-  letter-spacing: 2px;
+  font-family: var(--fontScript);
+  font-size: 24px;
+  font-weight: 400;
+  letter-spacing: 0.5px;
 }
 
 .landing-intro h1 {
   margin: 0;
-  letter-spacing: 2px;
+  letter-spacing: 1.5px;
   font-size: 28px;
-  line-height: 28px;
-  font-weight: 500;
-  font-family: "Geist", sans-serif;
+  line-height: 30px;
+  font-weight: 700;
+  font-family: var(--fontDisplay);
 }
 
 /* .landing-intro h1 span {
@@ -197,26 +198,27 @@
   max-width: calc(100% - 24px);
 }
 .landing-info h3 {
+  font-family: var(--fontBody);
   font-size: 16px;
   letter-spacing: 2px;
-  font-weight: 300;
+  font-weight: 500;
   color: var(--accentColor);
-  margin: 0;
+  margin: 0 0 4px;
 }
 .landing-info h2 {
   margin: 0;
   margin-top: -2px;
   margin-left: 0;
-  font-family: "Geist", sans-serif;
-  font-weight: 600;
-  font-size: 26px;
-  line-height: 32px;
+  font-family: var(--fontDisplay);
+  font-weight: 700;
+  font-size: 24px;
+  line-height: 30px;
   position: relative;
   display: flex;
   justify-content: center;
   flex-wrap: nowrap;
   text-transform: uppercase;
-  letter-spacing: 2px;
+  letter-spacing: 1.5px;
 }
 .landing-h2-info-1 {
   position: absolute;
@@ -226,11 +228,11 @@
 }
 h2.landing-info-h2 {
   color: #c481ff;
-  font-size: 32px;
+  font-size: 30px;
   width: max-content;
   margin: 0 auto;
-  font-family: "Geist", sans-serif;
-  font-weight: 600;
+  font-family: var(--fontDisplay);
+  font-weight: 700;
   position: relative;
 }
 .landing-h2-2 {
@@ -365,20 +367,20 @@ h2.landing-info-h2 {
 }
 @media screen and (min-width: 1600px) {
   .landing-intro h2 {
-    font-size: 35px;
+    font-size: 36px;
   }
   .landing-intro h1 {
-    font-size: 60px;
-    line-height: 55px;
+    font-size: 56px;
+    line-height: 54px;
   }
   .landing-info h3 {
-    font-size: 35px;
+    font-size: 28px;
   }
   .landing-info h2 {
-    font-size: 65px;
-    line-height: 62px;
+    font-size: 52px;
+    line-height: 52px;
   }
   h2.landing-info-h2 {
-    font-size: 75px;
+    font-size: 62px;
   }
 }

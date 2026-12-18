@@ -69,9 +69,9 @@
 }
 .what-content p {
   font-size: 14px;
-  line-height: 18px;
-  font-weight: 200;
-  letter-spacing: 0.7px;
+  line-height: 20px;
+  font-weight: 300;
+  letter-spacing: 0.4px;
 }
 .what-content h4 {
   font-weight: 300;
@@ -209,11 +209,11 @@
   overflow: hidden;
 }
 .what-content-in h5 {
-  font-weight: 300;
-  opacity: 0.5;
+  font-weight: 400;
+  opacity: 0.6;
   font-size: 12px;
   letter-spacing: 1px;
-  font-family: "Geist", sans-serif;
+  font-family: var(--fontBody);
   margin-bottom: 5px;
 }
 @keyframes whatBorders {

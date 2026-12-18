@@ -41,6 +41,9 @@ a.contact-social {
 }
 .contact-box h2 > span {
   color: var(--accentColor);
+  font-family: var(--fontScript);
+  font-size: 1.25em;
+  font-weight: 400;
 }
 .contact-box h5 {
   font-size: 20px;

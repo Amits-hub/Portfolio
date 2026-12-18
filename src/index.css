@@ -1,7 +1,8 @@
-@import url("https://fonts.googleapis.com/css2?family=Geist:wght@100..900&display=swap");
-
 :root {
-  font-family: "Geist", sans-serif;
+  --fontBody: "Plus Jakarta Sans", sans-serif;
+  --fontDisplay: "Syne", sans-serif;
+  --fontScript: "Pacifico", cursive;
+  font-family: var(--fontBody);
 
   font-optical-sizing: auto;
   font-style: normal;
@@ -29,7 +30,7 @@ h3,
 h4,
 h5,
 h6 {
-  font-family: "Geist", sans-serif;
+  font-family: var(--fontDisplay);
 }
 body {
   overflow: hidden;
@@ -104,13 +105,14 @@ body {
 }
 
 .techstack h2 {
-  font-size: 80px;
+  font-size: 76px;
   text-align: center;
   position: absolute;
   width: 100%;
   top: 120px;
   left: 0;
-  font-weight: 400;
+  font-weight: 700;
+  letter-spacing: 6px;
   text-transform: uppercase;
   pointer-events: none;
   z-index: 2;
