@@ -1,65 +1,58 @@
-# My Portfolio Website - Overview 🚀
+# Hi, I'm Amit Singh Rathore 👋
 
-This repository contains the open-source version of my personal portfolio website.  
-Feel free to explore the code and use it for learning and inspiration.
+4th-year **B.Tech CSE (Data Science)** student at **Dayananda Sagar University**, Bengaluru (Class of 2027, CGPA 8.48)[cite: 1]. I build containerized backends, bitemporal retrieval engines, post-quantum security prototypes, and interactive data visualizations[cite: 1].
 
----
+<!-- Optional banner image (replace with your image path or URL) -->
+<!-- <p align="center"><img src="./assets/banner.png" alt="Amit Singh portfolio banner" width="100%" /></p> -->
 
-## ⚠️ Usage Notice
-
-This project is shared for learning purposes only.
-
-Please do NOT:
-- Clone or replicate the full website or design
-- Repost it with minor content changes
-- Use this project for commercial/client work
-- Create tutorials or content using this exact project
-
-If you use parts of the code, you must provide proper credit linking back to the original repository.
-
-Build your own version — don’t just copy.
-
-— Moncy Yohannan
+- 📍 Bengaluru, India[cite: 1]
+- 📧 `singh.asr450@gmail.com`[cite: 1]
+- 🔗 LinkedIn: `asr320` · GitHub: `Amits-hub` / `eng23ds0096-hub` *(verify exact profile URLs)*[cite: 1]
 
 ---
 
-## 🛠️ Instructions
+## Tech Stack
 
-I have modified the GSAP Club plugins using trial versions.  
-⚠️ Note: Trial plugins cannot be used for production or hosting.
-
-For official GSAP Club plugins, refer here:  
-https://gsap.com/docs/v3/Installation/
-
----
-
-## ⚙️ Tech Stack
-
-React • TypeScript • GSAP • Three.js • WebGL • HTML • CSS • JavaScript
+| Category | Technologies |
+| :--- | :--- |
+| **Languages** | Java, Python, JavaScript, SQL[cite: 1] |
+| **Backend & Web** | FastAPI, Node.js, React, Vite, Tailwind, REST APIs[cite: 1] |
+| **Databases & Vector** | PostgreSQL, pgvector, SQLAlchemy, MongoDB, MongoDB Atlas, Redis[cite: 1] |
+| **Security & Infra** | Docker, Docker Compose, Git, liboqs (ML-KEM-768, ML-DSA-65), bcrypt[cite: 1] |
+| **3D & Visualization** | Three.js, GLTFLoader, OrbitControls, Framer Motion, Leaflet, Recharts[cite: 1] |
+| **Core CS** | Data Structures & Algorithms, OOP, DBMS, Operating Systems, Computer Networks[cite: 1] |
 
 ---
 
-## 🎨 Assets Usage
+## Featured Projects
 
-Some 3D assets included in this repository are free to use for learning purposes.
+### 🛡️ QuantumShield — Post-Quantum Auth System
+- Built a post-quantum authentication prototype using **FastAPI** and **liboqs** (`ML-KEM-768` and `ML-DSA-65`) supporting Classical, Hybrid, and PQC modes[cite: 1].
+- Implemented SHA-256 hashed session tokens with expiry, async **MongoDB Atlas** audit logs, risk scoring, human-in-the-loop escalation, and rehardening endpoints[cite: 1].
 
-However:
+### ⏳ CHRONOS — Bitemporal Legal Retrieval Engine
+- Engineered bitemporal retrieval over versioned eCFR documents with **PostgreSQL**, **pgvector**, **SQLAlchemy**, **Docker Compose**, Ollama, and Gemini, filtering validity windows before ranking to prevent temporal leakage[cite: 1].
+- Added FastAPI query/answer endpoints and a React + Vite dashboard, validated with **49 backend** and **24 frontend** tests[cite: 1].
 
-- The original 3D avatar used on my live portfolio is NOT included in this repository
-- That avatar is a custom asset created over ~1 month
-- It is not open source and not available for reuse
+### 🏛️ SAMPARK 360 — Government Data Integration
+- Built a React + Vite PM AJAY portal prototype featuring dashboards, agency registry, fund ledger, approvals, Kanban board, Leaflet map views, and Recharts analytics[cite: 1].
 
-Any usage, extraction, or redistribution of that avatar from my live website is strictly prohibited.
+### 🌊 OceanPulse — Oceanographic Visualization Platform
+- Created a React + Vite visualization for NASA SWOT, PACE, and GRACE-FO missions with interactive ocean layers, synced narration, and four standalone **Three.js** 3D viewers using `OrbitControls`[cite: 1].
 
 ---
 
-![Protfolio-Preview](https://github.com/user-attachments/assets/3c4557e7-6392-4928-b8a9-7b2476ef4edd)
+## Achievements & Certifications
+
+- **1st Place** — Smart India Hackathon 2025 Internal (DSU) *(Team Lead, MindKind)*[cite: 1]
+- **Top 6 Nationally** — SIH 2025 National Finals[cite: 1]
+- **Top 15 Shortlisted** — Unisys Innovation Challenge[cite: 1]
+- **Participant** — Microsoft Bhasha Bandhu Hackathon[cite: 1]
+- **Certification** — Oracle Cloud Infrastructure 2025 Data Science Professional[cite: 1]
 
 ---
 
-## 📄 License
+## GitHub Stats
 
-This project is licensed under the Personal Portfolio License (PPL) v1.0.
-
-See the LICENSE file for full details
-
+![Amit's GitHub Stats](https://github-readme-stats.vercel.app/api?username=Amits-hub&show_icons=true&theme=radical)
+![Top Languages](https://github-readme-stats.vercel.app/api/top-langs/?username=Amits-hub&layout=compact)
